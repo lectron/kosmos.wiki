@@ -15,7 +15,7 @@
                           world1_nether
                           world1_the_end
 ```
- or players flow:
+ or multiple players flow:
 ```ruby
         Player A          Player B          Player C
            |                 |                 |
@@ -54,7 +54,7 @@
                           worldA_nether
                           worldA_the_end
 ``` 
- What about multiple players at the same time? Here you go:
+ What about multiple players accessing different worlds at the same time?
 ```ruby
       Player A                       Player B                       Player C
          |                              |                              |
