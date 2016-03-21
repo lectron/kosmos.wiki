@@ -1,0 +1,1 @@
+Don't change the way Minecraft works too much.
