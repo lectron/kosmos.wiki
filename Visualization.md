@@ -72,4 +72,4 @@
    | worldA_the_end                 worldB_the_end                worldC_the_end |
    +-----------------------------------------------------------------------------+
 ```
- As you can see, in this method, it doesn't matter which server brings player his/her own world when they log in, as long as the one server serves the correct world to the correct player at that correct moment.
+ As you can see, in this method, it doesn't matter which server brings player his/her own world when they log in, as long as one server delivers the correct world to the correct player at the correct moment.
