@@ -1,4 +1,4 @@
-##Player Flow
+##How Minecraft used to work
  Usually, in a traditional Minecraft server, player flow is like this:
 ```ruby
                           Player A
@@ -37,7 +37,7 @@
 ```
  Above is the old way of handling players using a single machine. Bottleneck usually happens when a single machine gets filled up with high amount of concurrent players.
 
-#New Player Flow
+#How to Scale
  Let's visualize a smarter way to distribute players. In Minecraftly, it's like this:
 ```ruby
                           Player A
