@@ -1,5 +1,5 @@
 ##Player Flow
- Usually, in a normal Minecraft server, player flow is like this:
+ Usually, in a traditional Minecraft server, player flow is like this:
 ```ruby
                           Player A
                              |
@@ -11,23 +11,46 @@
                              |
                              |
                              ▼ 
-                          World 1
+                          world1
+                          world1_nether
+                          world1_the_end
 ```
- With the old way of distributing players, a single machine gets filled up with players very quickly, and will crash at a certain amount of concurrent players online.
+ or players flow:
+```ruby
+        Player A          Player B          Player C
+           |                 |                 |
+           |                 |                 |
+           |                 |                 |
+           +-----------------+-----------------+
+                             |
+                             |
+                             |
+                             ▼ 
+                          Server 1
+                             |
+                             |
+                             |
+                             ▼ 
+                          world1
+                          world1_nether
+                          world1_the_end
+```
+ Above is the old way of handling players using a single machine. Bottleneck usually happens when a single machine gets filled up with high amount of concurrent players.
 
+#New Player Flow
  Let's visualize a smarter way to distribute players. In Minecraftly, it's like this:
 ```ruby
-                               Player A
-                                  |
-                                  |
-                                  |
-                                  ▼ 
-                       Server 1 or 2 or 3 or ∞
-                                  |
-                                  |
-                                  |
-                                  ▼ 
-                               World A
+                          Player A
+                             |
+                             |
+                             |
+                             ▼ 
+                  Server 1 or 2 or 3 or ∞
+                             |
+                             |
+                             |
+                             ▼ 
+                          World A
 ```
  As you can see, in this method, it doesn't matter which server brings player his/her own world when they log in, as long as the one server serves the correct world to the correct player at that correct moment.
  
