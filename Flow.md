@@ -19,7 +19,7 @@
                                   world1_nether
                                   world1_the_end
 ```
-or
+or some server attempts to scale like this:
 ```go
    Player A                       Player B                       Player C
       |                              |                              |
@@ -41,7 +41,8 @@ or
 ```
  Above is the old way of handling players using a single machine. Bottleneck usually happens when a single machine gets filled up with high amount of concurrent players.
 
-#How to Scale
+
+#The Right Way to Scale
  Let's visualize a smarter way to distribute players. In Minecraftly, it's like this:
 ```ruby
    Player A                       Player B                       Player C
