@@ -15,9 +15,9 @@
                              |
                              |
                              ▼ 
-                          world1
-                          world1_nether
-                          world1_the_end
+                          world 1
+                          world 1_nether
+                          world 1_the_end
 ```
  Above is the old way of handling players using a single machine. Bottleneck usually happens when a single machine gets filled up with high amount of concurrent players.
 
