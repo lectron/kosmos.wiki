@@ -23,7 +23,7 @@
 
 #How to Scale
  Let's visualize a smarter way to distribute players. In Minecraftly, it's like this:
-```perl
+```scala
    Player A                       Player B                       Player C
       |                              |                              |
       |                              |                              |
@@ -37,8 +37,8 @@
 +-----------------------------------------------------------------------------+
 | worldA                         worldB                        worldC         |
 | worldA_nether                  worldB_nether                 worldC_nether  |
-   | worldA_the_end                 worldB_the_end                worldC_the_end |
-   +-----------------------------------------------------------------------------+
+| worldA_the_end                 worldB_the_end                worldC_the_end |
++-----------------------------------------------------------------------------+
 ```
  As you can see, in this method, it doesn't matter which server brings player his/her own world when they log in, as long as one server delivers the correct world to the correct player at the correct moment.
 
