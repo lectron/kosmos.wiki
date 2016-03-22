@@ -1,22 +1,6 @@
-##How Minecraft used to work
+##How Minecraft Normally Work
  Usually, in a traditional Minecraft server, player flow is like this:
-```ruby
-                          Player A
-                             |
-                             |
-                             |
-                             ▼ 
-                          Server 1
-                             |
-                             |
-                             |
-                             ▼ 
-                          world1
-                          world1_nether
-                          world1_the_end
-```
- or multiple players flow:
-```ruby
+```shell
         Player A          Player B          Player C
            |                 |                 |
            |                 |                 |
