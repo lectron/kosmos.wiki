@@ -23,7 +23,7 @@
 
 #How to Scale
  Let's visualize a smarter way to distribute players. In Minecraftly, it's like this:
-```c
+```lua
    Player A                       Player B                       Player C
       |                              |                              |
       |                              |                              |
