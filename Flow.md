@@ -1,11 +1,11 @@
 ##How Minecraft Normally Work
  Usually, in a traditional Minecraft server, player flow is like this:
 ```go
-                Player A          Player B          Player C
-                   |                 |                 |
-                   |                 |                 |
-                   |                 |                 |
-                   +-----------------+-----------------+
+   Player A                       Player B                       Player C
+      |                              |                              |
+      |                              |                              |
+      |                              |                              |
+      +------------------------------+------------------------------+
                                      |
                                      |
                                      |
