@@ -1,30 +1,30 @@
 ##How Minecraft Normally Work
  Usually, in a traditional Minecraft server, player flow is like this:
 ```go
-   Player A                       Player B                       Player C
-      |                              |                              |
-      |                              |                              |
-      |                              |                              |
-      +------------------------------+------------------------------+
-                                     |
-                                     |
-                                     |
-                                     ▼ 
-                                  Server 1
-                                     |
-                                     |
-                                     |
-                                     ▼ 
-                               SERVER_world_1
-                               SERVER_world_1_nether
-                               SERVER_world_1_the_end
+   Player A                            Player B                            Player C
+      |                                   |                                   |
+      |                                   |                                   |
+      |                                   |                                   |
+      +-----------------------------------+-----------------------------------+
+                                          |
+                                          |
+                                          |
+                                          ▼ 
+                                       Server 1
+                                          |
+                                          |
+                                          |
+                                          ▼ 
+                                    SERVER_world_1
+                                    SERVER_world_1_nether
+                                    SERVER_world_1_the_end
 ```
 or some server attempts to scale like this:
 ```go
-   Player A                            Player B                       Player C
-      |                                   |                              |
-      |                                   |                              |
-      |                                   |                              |
+   Player A                            Player B                            Player C
+      |                                   |                                   |
+      |                                   |                                   |
+      |                                   |                                   |
       +-----------------------------------+-----------------------------------+
                    |                                    |
                    |                                    |
