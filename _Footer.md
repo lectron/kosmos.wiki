@@ -1,1 +1,1 @@
-Minecraftly is distributed under the [GNU GPLv3](LICENSE) license.
+Minecraftly is distributed under the [GNU GPLv3](https://github.com/minecraftly/minecraftly/blob/master/LICENSE) license.
