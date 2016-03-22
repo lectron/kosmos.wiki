@@ -39,27 +39,27 @@ or some server attempts to scale like this:
                    world1_nether                  world2_nether
                    world1_the_end                 world2_the_end
 ```
- Above is the old way of handling players using a single machine. Bottleneck usually happens when a single machine gets filled up with high amount of concurrent players.
+ Above are the old ways of handling players. Bottleneck usually happens when a single machine gets filled up with high amount of concurrent players.
 
 
 #The Right Way to Scale
  Let's visualize a smarter way to distribute players. In Minecraftly, it's like this:
 ```ruby
-   Player A                       Player B                       Player C
-      |                              |                              |
-      |                              |                              |
-      |                              |                              |
-      ▼                              ▼                              ▼
-  Server 1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12... or ∞
-      |                              |                              |
-      |                              |                              |
-      |                              |                              |
-      ▼                              ▼                              ▼
-+-----------------------------------------------------------------------------+
-| worldA                         worldB                        worldC         |
-| worldA_nether                  worldB_nether                 worldC_nether  |
-| worldA_the_end                 worldB_the_end                worldC_the_end |
-+-----------------------------------------------------------------------------+
+        Player A                       Player B                       Player C
+           |                              |                              |
+           |                              |                              |
+           |                              |                              |
+           ▼                              ▼                              ▼
+       Server 1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12... or ∞
+           |                              |                              |
+           |                              |                              |
+           |                              |                              |
+           ▼                              ▼                              ▼
++------------------------------------------------------------------------------------+
+| PLAYER_world_A               PLAYER_world_B                 PLAYER_world_C         |
+| PLAYER_world_A_nether        PLAYER_world_B_nether          PLAYER_world_C_nether  |
+| PLAYER_world_A_the_end       PLAYER_world_B_the_end         PLAYER_world_C_the_end |
++------------------------------------------------------------------------------------+
 ```
  As you can see, in this method, it doesn't matter which server brings player his/her own world when they log in, as long as one server delivers the correct world to the correct player at the correct moment.
 
