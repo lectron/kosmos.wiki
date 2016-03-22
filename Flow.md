@@ -1,6 +1,6 @@
 ##How Minecraft Normally Work
  Usually, in a traditional Minecraft server, player flow is like this:
-```shell
+```swift
         Player A          Player B          Player C
            |                 |                 |
            |                 |                 |
@@ -23,22 +23,6 @@
 
 #How to Scale
  Let's visualize a smarter way to distribute players. In Minecraftly, it's like this:
-```ruby
-                          Player A
-                             |
-                             |
-                             |
-                             ▼ 
-                  Server 1 or 2 or 3 or ∞
-                             |
-                             |
-                             |
-                             ▼ 
-                          worldA
-                          worldA_nether
-                          worldA_the_end
-``` 
- What about multiple players accessing different worlds at the same time?
 ```ruby
       Player A                       Player B                       Player C
          |                              |                              |
