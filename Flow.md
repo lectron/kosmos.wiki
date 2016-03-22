@@ -19,6 +19,26 @@
                                   world1_nether
                                   world1_the_end
 ```
+or
+```go
+   Player A                       Player B                       Player C
+      |                              |                              |
+      |                              |                              |
+      |                              |                              |
+      +------------------------------+------------------------------+
+                      |                              |
+                      |                              |
+                      |                              |
+                      ▼                              ▼ 
+                   Server 1                       Server 2
+                      |                              |
+                      |                              |
+                      |                              |
+                      ▼                              ▼ 
+                    world1                         world2
+                    world1_nether                  world2_nether
+                    world1_the_end                 world2_the_end
+```
  Above is the old way of handling players using a single machine. Bottleneck usually happens when a single machine gets filled up with high amount of concurrent players.
 
 #How to Scale
