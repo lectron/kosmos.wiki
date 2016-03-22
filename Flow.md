@@ -29,7 +29,7 @@
       |                              |                              |
       |                              |                              |
       ▼                              ▼                              ▼
-  Server 1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 ... or ∞
+  Server 1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12... or ∞
       |                              |                              |
       |                              |                              |
       |                              |                              |
