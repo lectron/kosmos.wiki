@@ -15,29 +15,29 @@
                                      |
                                      |
                                      ▼ 
-                                  world1
-                                  world1_nether
-                                  world1_the_end
+                               SERVER_world_1
+                               SERVER_world_1_nether
+                               SERVER_world_1_the_end
 ```
 or some server attempts to scale like this:
 ```go
-   Player A                       Player B                       Player C
-      |                              |                              |
-      |                              |                              |
-      |                              |                              |
-      +------------------------------+------------------------------+
-                      |                              |
-                      |                              |
-                      |                              |
-                      ▼                              ▼ 
-                   Server 1                       Server 2
-                      |                              |
-                      |                              |
-                      |                              |
-                      ▼                              ▼ 
-                   world1                         world2
-                   world1_nether                  world2_nether
-                   world1_the_end                 world2_the_end
+   Player A                            Player B                       Player C
+      |                                   |                              |
+      |                                   |                              |
+      |                                   |                              |
+      +-----------------------------------+-----------------------------------+
+                   |                                    |
+                   |                                    |
+                   |                                    |
+                   ▼                                    ▼ 
+                Server 1                             Server 2
+                   |                                    |
+                   |                                    |
+                   |                                    |
+                   ▼                                    ▼ 
+             SERVER_world_1                       SERVER_world_2
+             SERVER_world_1_nether                SERVER_world_2_nether
+             SERVER_world_1_the_end               SERVER_world_2_the_end
 ```
  Above are the old ways of handling players. Bottleneck usually happens when a single machine gets filled up with high amount of concurrent players.
 
