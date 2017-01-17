@@ -4,3 +4,4 @@ First Join
 - If player joins via another-player-username.m.ly, then bring players to the other player's world spawn.
 
 Subsequent Join
+- Under any circumstances, bring player to the last world, last location in that specific world that they logged out from.
