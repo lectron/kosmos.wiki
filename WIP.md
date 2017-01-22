@@ -1,0 +1,108 @@
+##WORK IN PROGRESS
+- Player joins via {their_username}.{domain}.{tld}:
+  - [x] if joins for the first time, server creates the world
+  - [x] world has the folder format name {uuid}
+  - [x] it contains world contents like usual (world, world_nether, world_the_end, session.lock, etc...)
+  - [x] only owner of the world can create the world
+  - [x] other players can only load the world if available.
+  - [x] worlds are stored in the pre defined folder ~/minecraft/worlds/{uuid}
+  - [x] ~/minecraft/worlds folder is shared across all spigot servers
+  - [x] player data will be in the common folder ~/minecraft/playerdata, shared across all spigot servers
+  - [x] achievement stats will be in the common folder ~/minecraft/stats, shared across all spigot servers
+  - [x] works with {domain}.{tld} or simply the proxy IP address
+  - [x] default game mode for world owner is SURVIVAL
+  - [x] Default game rule changes for all worlds:
+    - [x] keepInventory: true
+    - [x] mobGriefing: false
+- Player joins via {another_player_username}.m.ly
+  - [x] proxy checks player's UUID
+  - [x] check if the world's UUID is already loaded on any server
+  - [x] proxy brings player to the server with world already loaded
+  - [x] else, brings player to any server and load world via that server
+  - [x] Default game mode for visitor of a world is ADVENTURE
+    - [ ] Players with ADVENTURE mode can't open chests
+- Trust a player to build in your world
+  - [x] Owner of world can trust others to build
+  - [x] The trusted player will have game mode changed from ADVENTURE to SURVIVAL for that world only.
+  - [x] Trust command: /trust {username_you_want_to_trust}
+  - [x] Trust list command: /trustlist
+  - [x] Untrust command: untrust {username_you_want_to_untrust}
+- [ ] Location handling
+  - [ ] If player joins via IP address or normal {domain}.{tld} -> brings player to previous logout location on previous world
+  - [ ] If player joins explicitly via {subdomain}.{domain}.{tld} -> bring player to previous logout location of that specific world
+- Spawn point
+  - [x] /setspawn: Set your world's spawn at your standing location in your world
+    - [x] Everyone who joins your world for the first time, including you, will spawn here
+    - [ ] If you die, you will spawn back here if you don't set a home location
+    - If anyone else die in your world, they will spawn back here
+  - [x] /spawn: Go back to your spawn point instantly
+    - [x] Everyone, including you, in your world who types this command will teleport to the spawn point of your world.
+- Home location
+  - [x] /sethome: Set your home location at your standing location in your world
+    - [x] Only you are able to set home in your world
+    - [ ] When you die, you will spawn back here
+  - [x] /home
+    - [x] You go to your home location
+    - [x] You can use this command when you are on any world
+    - [x] If using this command while playing in another world, check if the world's UUID is already loaded on any server
+- [ ] Whitelist
+  - [x] Whitelist your world
+  - [x] Turn on whitelist: /whitelist on
+  - [x] Add players to your whitelist: /whitelist add {username}
+  - [x] List the players who are in your whitelist: /whitelist list
+  - [x] Turn off whitelist: /whitelist off
+- [x] Ban
+  - [x] Ban players from ever playing in your world
+  - [x] Ban a player: /ban {username}
+  - [x] Show your ban list: /banlist
+  - [x] Unban a player: /unban {username}
+  - [x] Upon being banned, the player will be teleported back to their world
+-  [ ] Teleport to a player
+  - [ ] Teleport to any player
+  - [ ] Send teleport request so you can teleport to the other player: /tpa {username}
+  - [ ] Send teleport request so the other player teleport to you: /tpahere {username}
+  - [ ] Accept a teleport request: /tpaccept
+  - [ ] Deny a teleport request: /tpdeny
+  - [ ] If world is whitelisted and you are not in that world's whitelist, don't teleport
+  - [ ] If you are banned from that world, don't teleport
+- [x] Teleport to a world
+  - [x] Teleport yourself to any world of any player
+  - [x] Command: /world {username}
+  - [x] If world is whitelisted and you are not in that world's whitelist, don't teleport
+  - [x] If you are banned from that world, don't teleport
+- [ ] Teleport to a player
+  - [ ] Teleport to any player
+  - [ ] Send teleport request so you can teleport to the other player: /tpa {username}
+  - [ ] Send teleport request so the other player teleport to you: /tpahere {username}
+  - [ ] Accept a teleport request: /tpaccept
+  - [ ] Deny a teleport request: /tpdeny
+  - [ ] If world is whitelisted and you are not in that world's whitelist, don't teleport
+  - [ ] If you are banned from that world, don't teleport
+- [x] Separation of server message
+  - [x] Server messages that are shown per server will now be shown per world to reduce spammy, irrelevant messages
+  - [x] join message
+  - [x] leave message
+  - [x] quit message
+  - [x] kick message
+- [ ] Mute
+  - [ ] Mute annoying player from talking in your world
+  - [ ] /mute {username}
+  - [ ] /mutelist
+  - [ ] /unmute {username}
+- [x] Kick
+  - [x] Kick a player from playing in your world
+  - [x] /kick {username}
+  - [ ] Upon being kicked, the player will be teleported back to their world
+- [ ] Reset
+  - [ ] Reset your world, world_nether, world_the_end, and dat file
+  - [ ] Doesn't reset your playerdata or achievement stats
+  - [ ] Command: /reset
+  - [ ] Type /reset again to confirm
+- [ ] Back
+  - [ ] Command: /back
+  - [ ] You can go back to your death location on the world you are in.
+- [x] List players currently playing on the world you are in
+  - [x] Command: /list
+- [x] CNAME
+  - [x] Peole can use their custom domain to map into official {their_username}.{domain}.{tld}
+  - Example: We setup play.minecraftly.com can set a CNAME record to 696f8b26-c97b-4e0c-b8f2-a1938d469701.m.ly & everyone who joins play.minecraftly.com will be in that player "minecraftly" world right away.
